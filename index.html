@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Your Eyes Only 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffe4e1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* MUCH LARGER CONTAINER FOR PC/LAPTOP */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* PIN SCREEN - LARGER */
+        .pin-screen {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 50%, #ffc0cb 100%);
+        }
+
+        .pin-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            background: #fff8f8;
+        }
+
+        /* MUCH LARGER GIF */
+        .cat-gif {
+            width: 450px;
+            height: 450px;
+            margin-bottom: 40px;
+            background: url('pik.gif') center/contain no-repeat;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 150px;
+        }
+
+        .pin-title {
+            font-size: 4rem;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .pin-subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .pin-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            background: #ffc0cb;
+        }
+
+        .pin-dots {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .pin-dot {
+            width: 30px;
+            height: 30px;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .pin-dot.filled {
+            background: #fff;
+        }
+
+        .pin-dot.error {
+            border-color: #ff4444;
+            background: #ff4444;
+        }
+
+        .pin-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* LARGER BUTTONS */
+        .pin-btn {
+            width: 110px;
+            height: 110px;
+            border: 4px solid #333;
+            border-radius: 50%;
+            background: transparent;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pin-btn:hover {
+            background: #333;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .pin-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* WRONG PASSWORD SCREEN - LARGER */
+        .wrong-screen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff8f8;
+            text-align: center;
+            padding: 80px;
+        }
+
+        /* MUCH LARGER SAD GIF */
+        .wrong-cat {
+            width: 500px;
+            height: 500px;
+            margin-bottom: 50px;
+            background: url('sad.gif') center/contain no-repeat;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 180px;
+        }
+
+        .wrong-text {
+            font-size: 3.2rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 60px;
+            line-height: 1.4;
+        }
+
+        .try-again {
+            font-size: 1.8rem;
+            color: #666;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.3s;
+            margin-top: 40px;
+        }
+
+        .try-again:hover {
+            color: #ff6b9d;
+        }
+
+        /* MENU SCREEN - LARGER */
+        .menu-screen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+            padding: 80px;
+        }
+
+        .menu-title {
+            font-size: 3rem;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 700px;
+        }
+
+        /* LARGER MENU ITEMS */
+        .menu-item {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #fff8f8;
+            border: 5px solid #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .menu-item .placeholder {
+            font-size: 100px;
+        }
+
+        /* CONTENT PAGES - LARGER */
+        .content-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe0e6 100%);
+            padding: 40px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 35px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 600;
+            z-index: 100;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            background: #ff4785;
+        }
+
+        /* MESSAGES PAGE - LARGER */
+        .messages-wrapper {
+            max-width: 1300px;
+            margin: 100px auto 40px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .messages-left {
+            flex: 1;
+        }
+
+        .messages-right {
+            flex: 1;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+            max-width: 500px;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .message-box {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.3rem;
+        }
+
+        .message-box h2 {
+            color: #ff6b9d;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+
+        /* MUSIC PAGE - LOCAL MP4 VIDEO */
+        .music-wrapper {
+            max-width: 1300px;
+            margin: 100px auto 40px;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .music-left {
+            flex: 1.2;
+        }
+
+        .music-right {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .video-container {
+            width: 100%;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .video-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .video-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .video-artist {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .music-label {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-style: italic;
+            font-size: 1.3rem;
+        }
+
+        /* PHOTOS PAGE - 2x2 GRID LIKE ORIGINAL SCREENSHOT */
+        .photos-wrapper {
+            max-width: 1300px;
+            margin: 100px auto 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .photo-item {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            transform: rotate(var(--rotation));
+            transition: transform 0.3s;
+            max-width: 280px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* TAPE EFFECT ON TOP */
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .photo-message {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05rem;
+            align-self: center;
+        }
+
+        /* FLOWERS PAGE - REAL BOUQUET WITH WRAPPER */
+        .flowers-wrapper {
+            max-width: 1300px;
+            margin: 100px auto 40px;
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .bouquet-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* THE BOUQUET WRAPPER */
+        .bouquet {
+            position: relative;
+            width: 450px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* FLOWER PHOTOS STICKING OUT */
+        .flower-photos {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            z-index: 10;
+        }
+
+        .flower-photo {
+            position: absolute;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .flower-photo:hover {
+            transform: scale(1.1) translateY(-10px);
+            z-index: 100;
+        }
+
+        /* Center flower (tallest) */
+        .flower-photo:nth-child(1) {
+            width: 200px;
+            height: 260px;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        /* Left flower */
+        .flower-photo:nth-child(2) {
+            width: 180px;
+            height: 240px;
+            top: 40px;
+            left: 30px;
+            transform: rotate(-15deg);
+            z-index: 2;
+        }
+
+        /* Right flower */
+        .flower-photo:nth-child(3) {
+            width: 180px;
+            height: 240px;
+            top: 40px;
+            right: 30px;
+            transform: rotate(15deg);
+            z-index: 2;
+        }
+
+        /* GREEN LEAVES/STEMS */
+        .leaves {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 80px;
+            z-index: 5;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #90EE90 0%, #228B22 100%);
+            border-radius: 0 80% 0 80%;
+        }
+
+        .leaf:nth-child(1) {
+            left: 80px;
+            top: 0;
+            transform: rotate(-30deg);
+        }
+
+        .leaf:nth-child(2) {
+            right: 80px;
+            top: 0;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        .leaf:nth-child(3) {
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%) rotate(-10deg);
+        }
+
+        /* THE PAPER WRAPPER */
+        .wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 250px;
+            z-index: 8;
+        }
+
+        .wrapper-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 60px;
+            background: linear-gradient(to bottom, #f5e6d3 0%, #e8d5c0 100%);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        .wrapper-body {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #faf0e6 0%, #f5e6d3 50%, #e8d5c0 100%);
+            clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* RIBBON BOW */
+        .ribbon {
+            position: absolute;
+            top: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            width: 120px;
+            height: 60px;
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 30px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            box-shadow: 
+                -25px 0 0 -5px #ffb6c1,
+                25px 0 0 -5px #ffb6c1;
+        }
+
+        .ribbon-knot {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .ribbon-tails {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 40px;
+        }
+
+        .ribbon-tails::before,
+        .ribbon-tails::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(to bottom, #ffb6c1 0%, #ff69b4 100%);
+            border-radius: 0 0 50% 50%;
+        }
+
+        .ribbon-tails::before {
+            left: 10px;
+            transform: rotate(-20deg);
+        }
+
+        .ribbon-tails::after {
+            right: 10px;
+            transform: rotate(20deg);
+        }
+
+        .flower-message {
+            flex: 1;
+        }
+
+        .flower-title {
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-20px); }
+            75% { transform: translateX(20px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        /* FLOATING HEARTS */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: float 4s ease-in infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .pin-screen {
+                flex-direction: column;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .messages-wrapper, .music-wrapper, .flowers-wrapper {
+                flex-direction: column;
+            }
+            
+            .photos-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .pin-title {
+                font-size: 2.5rem;
+            }
+            
+            .cat-gif, .wrong-cat {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .bouquet {
+                width: 300px;
+                height: 450px;
+            }
+            
+            .flower-photo:nth-child(1) {
+                width: 140px;
+                height: 180px;
+            }
+            
+            .flower-photo:nth-child(2),
+            .flower-photo:nth-child(3) {
+                width: 120px;
+                height: 160px;
+            }
+            
+            .wrapper {
+                width: 250px;
+                height: 180px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PIN SCREEN -->
+    <div id="pinScreen" class="pin-screen">
+        <div class="pin-left">
+            <div class="cat-gif bounce"></div>
+            <h1 class="pin-title">For your eyes only</h1>
+            <p class="pin-subtitle"></p>
+        </div>
+        <div class="pin-right">
+            <div class="pin-dots" id="pinDots">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+            </div>
+            <div class="pin-pad">
+                <button class="pin-btn" onclick="enterDigit(1)">1</button>
+                <button class="pin-btn" onclick="enterDigit(2)">2</button>
+                <button class="pin-btn" onclick="enterDigit(3)">3</button>
+                <button class="pin-btn" onclick="enterDigit(4)">4</button>
+                <button class="pin-btn" onclick="enterDigit(5)">5</button>
+                <button class="pin-btn" onclick="enterDigit(6)">6</button>
+                <button class="pin-btn" onclick="enterDigit(7)">7</button>
+                <button class="pin-btn" onclick="enterDigit(8)">8</button>
+                <button class="pin-btn" onclick="enterDigit(9)">9</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WRONG PASSWORD SCREEN -->
+    <div id="wrongScreen" class="wrong-screen">
+        <div class="wrong-cat"></div>
+        <h2 class="wrong-text">Wrong password, are you sure you're my baby?</h2>
+        <p class="try-again" onclick="resetPin()">try again</p>
+    </div>
+
+    <!-- MENU SCREEN -->
+    <div id="menuScreen" class="menu-screen">
+        <h2 class="menu-title">Choose one to begin</h2>
+        <div class="menu-grid">
+            <div class="menu-item" onclick="showPage('messages')">
+                <img src="pu.gif" alt="Messages" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'placeholder\'>💌</span>'">
+            </div>
+            <div class="menu-item" onclick="showPage('music')">
+                <img src="cat.gif" alt="Music" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'placeholder\'>🎵</span>'">
+            </div>
+            <div class="menu-item" onclick="showPage('photos')">
+                <img src="grey.gif" alt="Photos" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'placeholder\'>📸</span>'">
+            </div>
+            <div class="menu-item" onclick="showPage('flowers')">
+                <img src="pik.gif" alt="Flowers" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'placeholder\'>💐</span>'">
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div id="messagesPage" class="content-page">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="messages-wrapper">
+            <div class="messages-left">
+                <div class="photo-frame">
+                    <img src="bond.png" alt="Us">
+                </div>
+            </div>
+            <div class="messages-right">
+                <div class="message-box">
+                    <h2>My Message to You 💕</h2>
+                    <p>
+                        Even though miles separate us, I feel you in every little thing I do. Every song I hear, every flower I see, every quiet moment—it all reminds me of you. Sometimes I close my eyes and imagine your smile, your laugh, the warmth of your hand in mine. And even though I can't be there right now, I want you to know that you are always with me.
+                    </p>
+                    <p style="margin-top: 25px;">
+                        You are my first thought in the morning and my last at night. You make my heart lighter, my days brighter, my world a little more magical. I carry your love with me everywhere, like a secret treasure no one else knows. Even the distance can't take away what I feel for you—it only makes me cherish our moments together even more.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSIC PAGE - LOCAL MP4 VIDEO (Tataya.mp4) -->
+    <div id="musicPage" class="content-page">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="music-wrapper">
+            <div class="music-left">
+                <div class="video-container">
+                    <div class="video-player">
+                        <video controls poster="joe.png">
+                            <source src="Tataya.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <img src="joe.png" alt="Artist">
+                        <div>
+                            <div class="video-title">Tataya by cup of joe</div>
+                            <div class="video-artist">your favorite song 🎵</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="music-label">
+                    🎵 your favorite song - Tataya by cup of joe
+                </div>
+            </div>
+            <div class="music-right">
+                <!-- Changed from joe.png to moment.png (top) and sweet.png (bottom) -->
+                <div class="photo-frame" style="transform: rotate(3deg); max-width: 350px;">
+                    <img src="moment.png" alt="Photobooth 1">
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTOS PAGE - 2x2 GRID LIKE ORIGINAL SCREENSHOT -->
+    <div id="photosPage" class="content-page">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="photos-wrapper">
+            <!-- TOP LEFT -->
+            <div class="photo-item">
+                <div class="polaroid" style="--rotation: -3deg;">
+                    <img src="memory.png" alt="Memory">
+                </div>
+                <div class="photo-message">
+                    Kahit anong mangyari at kahit anong pagsubok ang dumaan, hindi ako magsasawang piliin ka araw-araw. Ikaw ang tahanan ng puso ko, at mahal na mahal kita higit pa sa kaya kong ipaliwanag.
+                </div>
+            </div>
+            
+            <!-- TOP RIGHT -->
+            <div class="photo-item">
+                <div class="polaroid" style="--rotation: 2deg;">
+                    <img src="moment.png" alt="Moment">
+                </div>
+                <div class="photo-message">
+                    Kahit gaano tayo kalayo o katagal hindi magkasama, ikaw pa rin ang unang pumapasok sa isip ko sa umaga at huling naiisip ko bago matulog. Mahal na mahal kita, at ikaw ang dahilan kung bakit mas nagiging magaan ang bawat araw ko.
+                </div>
+            </div>
+            
+            <!-- BOTTOM LEFT -->
+            <div class="photo-item">
+                <div class="polaroid" style="--rotation: -2deg;">
+                    <img src="smile.png" alt="Smile">
+                </div>
+                <div class="photo-message">
+                    Sa bawat sandaling hindi kita kasama, mas lalo kitang nami-miss at pinapahalagahan ang lahat ng alaala natin. Ikaw ang pahinga ko, ang saya ko, at ang taong hinding hindi ko gustong mawala.
+                </div>
+            </div>
+            
+            <!-- BOTTOM RIGHT -->
+            <div class="photo-item">
+                <div class="polaroid" style="--rotation: 3deg;">
+                    <img src="sweet.png" alt="Sweet">
+                </div>
+                <div class="photo-message">
+                    Parang kahapon lang lahat ng masasayang sandali natin, pero hanggang ngayon dala ko pa rin yung saya at init ng pagmamahal mo. Sa piling mo, ramdam ko kung gaano kasarap magmahal at mahalin pabalik.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOWERS PAGE - REAL BOUQUET WITH WRAPPER -->
+    <div id="flowersPage" class="content-page">
+        <button class="back-btn" onclick="backToMenu()">← Back</button>
+        <div class="flowers-wrapper">
+            <div class="bouquet-container">
+                <div class="bouquet">
+                    <!-- Flower photos sticking out -->
+                    <div class="flower-photos">
+                        <img src="laugh.png" alt="Flower 1" class="flower-photo">
+                        <img src="forever.png" alt="Flower 2" class="flower-photo">
+                        <img src="hands.png" alt="Flower 3" class="flower-photo">
+                    </div>
+                    
+                    <!-- Green leaves -->
+                    <div class="leaves">
+                        <div class="leaf"></div>
+                        <div class="leaf"></div>
+                        <div class="leaf"></div>
+                    </div>
+                    
+                    <!-- Paper wrapper -->
+                    <div class="wrapper">
+                        <div class="wrapper-top"></div>
+                        <div class="wrapper-body"></div>
+                    </div>
+                    
+                    <!-- Ribbon bow -->
+                    <div class="ribbon">
+                        <div class="ribbon-bow"></div>
+                        <div class="ribbon-knot"></div>
+                        <div class="ribbon-tails"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flower-message">
+                <h1 class="flower-title">FLOWERS FOR YOU!</h1>
+                <div class="message-box">
+                    <p>
+                        Every flower I see reminds me of you. Your smile, your warmth, the way you light up everything around you it's like a garden in full bloom. Even in the smallest things, I see your beauty and I feel so lucky to have you in my life. Just like flowers, you make my world brighter and my heart full.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PIN Logic
+        let currentPin = '';
+        const correctPin = '143';
+        const pinDots = document.getElementById('pinDots');
+
+        function enterDigit(digit) {
+            if (currentPin.length < 3) {
+                currentPin += digit;
+                updateDots();
+                
+                if (currentPin.length === 3) {
+                    setTimeout(checkPin, 300);
+                }
+            }
+        }
+
+        function updateDots() {
+            const dots = pinDots.querySelectorAll('.pin-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('filled', 'error');
+                if (index < currentPin.length) {
+                    dot.classList.add('filled');
+                }
+            });
+        }
+
+        function checkPin() {
+            if (currentPin === correctPin) {
+                document.getElementById('pinScreen').style.display = 'none';
+                document.getElementById('menuScreen').style.display = 'flex';
+                createHearts();
+            } else {
+                const dots = pinDots.querySelectorAll('.pin-dot');
+                dots.forEach(dot => dot.classList.add('error'));
+                
+                document.getElementById('pinScreen').classList.add('shake');
+                setTimeout(() => {
+                    document.getElementById('pinScreen').classList.remove('shake');
+                    document.getElementById('pinScreen').style.display = 'none';
+                    document.getElementById('wrongScreen').style.display = 'flex';
+                }, 500);
+            }
+        }
+
+        function resetPin() {
+            currentPin = '';
+            updateDots();
+            document.getElementById('wrongScreen').style.display = 'none';
+            document.getElementById('pinScreen').style.display = 'flex';
+            
+            const dots = pinDots.querySelectorAll('.pin-dot');
+            dots.forEach(dot => dot.classList.remove('error', 'filled'));
+        }
+
+        // Navigation
+        function showPage(pageName) {
+            document.getElementById('menuScreen').style.display = 'none';
+            document.getElementById(pageName + 'Page').style.display = 'block';
+        }
+
+        function backToMenu() {
+            const pages = ['messages', 'music', 'photos', 'flowers'];
+            pages.forEach(page => {
+                document.getElementById(page + 'Page').style.display = 'none';
+            });
+            
+            document.getElementById('menuScreen').style.display = 'flex';
+        }
+
+        // Floating hearts animation
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💕', '💖', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, 800);
+        }
+
+        // Keyboard support for PIN
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('pinScreen').style.display !== 'none') {
+                const key = e.key;
+                if (key >= '1' && key <= '9') {
+                    enterDigit(parseInt(key));
+                }
+            }
+        });
+    </script>
+</body>
+</html>
